@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { RELEASES_URL, BETA_CONTACT_URL } from "../../config";
+---
+
+<BaseLayout
+  title="Download"
+  description="Download Chatilus — Windows beta coming soon."
+  canonical="https://chatilus.app/download"
+>
+  <Header />
+  <main class="page-main">
+    <div class="container">
+      <h1 class="page-title">Download</h1>
+      <p class="page-lead">Beta build coming soon.</p>
+      <div class="download-platforms">
+        <div class="download-row">
+          <strong>Windows Beta</strong>
+          <span>Coming soon</span>
+        </div>
+        <div class="download-row">
+          <strong>macOS</strong>
+          <span>Planned</span>
+        </div>
+        <div class="download-row">
+          <strong>Linux</strong>
+          <span>Planned</span>
+        </div>
+      </div>
+      <div class="download-actions">
+        <a
+          href={RELEASES_URL}
+          class="btn btn--primary"
+          target="_blank"
+          rel="noopener noreferrer">Follow GitHub Releases</a
+        >
+        <a href={BETA_CONTACT_URL} class="btn btn--secondary">Join Beta</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,320 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Section from "../components/Section.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+import HeroMockup from "../components/HeroMockup.astro";
+import { GITHUB_URL, RELEASES_URL, BETA_CONTACT_URL } from "../config";
+
+const features = [
+  {
+    title: "Multi-source import",
+    body: "Bring in exports from ChatGPT, Cursor, Gemini and other tools into one library.",
+  },
+  {
+    title: "Local full-text search",
+    body: "Search across messages on your device — no cloud index required.",
+  },
+  {
+    title: "Conversation browser",
+    body: "Read threads with a layout built for long AI conversations.",
+  },
+  {
+    title: "AI image gallery",
+    body: "Browse images generated or shared across your imported chats.",
+  },
+  {
+    title: "Timeline review",
+    body: "Revisit conversations by month and spot activity over time.",
+  },
+  {
+    title: "Favorites and tags",
+    body: "Mark important threads and organize with your own labels.",
+  },
+  {
+    title: "Markdown export",
+    body: "Export a conversation to Markdown when you need a portable copy.",
+  },
+  {
+    title: "Local SQLite storage",
+    body: "Your library lives in a local database you control on disk.",
+  },
+];
+
+const sources = [
+  { name: "ChatGPT", status: "stable" as const },
+  { name: "Cursor", status: "beta" as const },
+  { name: "Gemini", status: "beta" as const },
+  { name: "Codex", status: "experimental" as const },
+  { name: "Claude", status: "planned" as const },
+  { name: "NotebookLM", status: "planned" as const },
+  { name: "Perplexity", status: "researching" as const },
+];
+
+const faqs = [
+  {
+    q: "What is Chatilus?",
+    a: "Chatilus is a local-first browser for AI conversation history. It helps you import, search, browse and organize conversations from tools like ChatGPT, Cursor and Gemini.",
+  },
+  {
+    q: "Is my data uploaded?",
+    a: "By default, no. Chatilus is designed around local import, local storage and local search.",
+  },
+  {
+    q: "Which data sources are supported?",
+    a: "ChatGPT is the primary stable target. Cursor and Gemini are in beta. Other sources such as Claude, NotebookLM and Perplexity are planned or under research.",
+  },
+  {
+    q: "Where is my data stored?",
+    a: "Imported data is stored locally on your device, using a local SQLite database.",
+  },
+  {
+    q: "Does it use external AI APIs?",
+    a: "Not by default. Future AI-assisted features may be optional and explicit.",
+  },
+  {
+    q: "Is Chatilus open source?",
+    a: "The source code and release plan are still being decided. The website and product are currently in early beta preparation.",
+  },
+  {
+    q: "Is it the same as ChatLens?",
+    a: "ChatLens was the early development name. Chatilus is the public product name.",
+  },
+];
+
+const statusLabels: Record<string, string> = {
+  stable: "Stable",
+  beta: "Beta",
+  experimental: "Experimental",
+  planned: "Planned",
+  researching: "Researching",
+};
+
+const pageTitle = "Chatilus — Local-first AI conversation history browser";
+const pageDescription =
+  "Import, search, browse and organize your AI conversation history locally.";
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonical="https://chatilus.app"
+>
+  <Header />
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1 class="hero-title">Chatilus</h1>
+        <p class="hero-tagline">
+          A local-first browser for your AI conversation history.
+        </p>
+        <p class="hero-subtitle">
+          Import your ChatGPT, Cursor, Gemini and other AI conversations.
+          Search, browse, organize and rediscover your AI memory — locally.
+        </p>
+        <div class="hero-actions">
+          <a href="#download" class="btn btn--primary">Download Windows Beta</a>
+          <a
+            href={GITHUB_URL}
+            class="btn btn--secondary"
+            target="_blank"
+            rel="noopener noreferrer">View on GitHub</a
+          >
+        </div>
+      </div>
+      <div class="hero-visual">
+        <HeroMockup />
+      </div>
+    </div>
+  </section>
+
+  <Section title="Your AI conversations are scattered everywhere.">
+    <ul class="prose-list">
+      <li>ChatGPT, Cursor, Gemini and other tools all keep their own history.</li>
+      <li>Search is limited.</li>
+      <li>Images, code snippets and decisions are hard to find later.</li>
+      <li>Valuable context gets buried in old conversations.</li>
+    </ul>
+  </Section>
+
+  <Section id="features" title="One local place for your AI history." alt>
+    <div class="card-grid">
+      {
+        features.map((f) => (
+          <article class="card">
+            <h3 class="feature-title">{f.title}</h3>
+            <p class="feature-body">{f.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section id="sources" title="Supported data sources">
+    <ul class="source-list">
+      {
+        sources.map((s) => (
+          <li class="source-item">
+            <span class="source-name">{s.name}</span>
+            <StatusBadge variant={s.status}>{statusLabels[s.status]}</StatusBadge>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section id="privacy" title="Local-first by design." alt>
+    <div class="privacy-highlight">
+      <ul class="prose-list">
+        <li>Chatilus does not upload your conversation data by default.</li>
+        <li>Imported conversations are stored locally on your device.</li>
+        <li>No account is required.</li>
+        <li>
+          No external AI service is called unless you explicitly enable it in
+          the future.
+        </li>
+        <li>You remain in control of your AI history.</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="download" title="Download">
+    <div class="download-platforms">
+      <div class="download-row">
+        <strong>Windows Beta</strong>
+        <span>Coming soon</span>
+      </div>
+      <div class="download-row">
+        <strong>macOS</strong>
+        <span>Planned</span>
+      </div>
+      <div class="download-row">
+        <strong>Linux</strong>
+        <span>Planned</span>
+      </div>
+    </div>
+    <p class="download-note">Beta build coming soon.</p>
+    <div class="download-actions">
+      <a
+        href={RELEASES_URL}
+        class="btn btn--primary"
+        target="_blank"
+        rel="noopener noreferrer">Follow GitHub Releases</a
+      >
+      <a href={BETA_CONTACT_URL} class="btn btn--secondary">Join Beta</a>
+    </div>
+  </Section>
+
+  <Section id="faq" title="FAQ" alt>
+    <div class="faq-list">
+      {
+        faqs.map((item) => (
+          <article class="faq-item">
+            <h3 class="faq-q">{item.q}</h3>
+            <p class="faq-a">{item.a}</p>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 3.5rem 0 4rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 3rem;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+    font-weight: 550;
+    color: #1e293b;
+    line-height: 1.45;
+    margin-bottom: 0.875rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
+    max-width: 32rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .feature-title {
+    font-size: 0.975rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.375rem;
+  }
+
+  .feature-body {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.55;
+  }
+
+  .source-list {
+    display: grid;
+    gap: 0.625rem;
+    max-width: 28rem;
+  }
+
+  .source-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+  }
+
+  .source-name {
+    font-weight: 550;
+    color: #0f172a;
+  }
+
+  .download-note {
+    font-size: 0.9375rem;
+    color: #64748b;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      order: -1;
+    }
+  }
+</style>
