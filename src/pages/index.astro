@@ -111,11 +111,12 @@ const pageDescription =
           A local-first browser for your AI conversation history.
         </p>
         <p class="hero-subtitle">
-          Import your ChatGPT, Cursor, Gemini and other AI conversations.
-          Search, browse, organize and rediscover your AI memory — locally.
+          Import conversations from ChatGPT, Cursor and Gemini, with more sources
+          on the roadmap. Search, browse, organize and rediscover your AI memory
+          — locally.
         </p>
         <div class="hero-actions">
-          <a href="#download" class="btn btn--primary">Download Windows Beta</a>
+          <a href="#download" class="btn btn--primary">Join Windows Beta</a>
           <a
             href={GITHUB_URL}
             class="btn btn--secondary"
@@ -153,20 +154,27 @@ const pageDescription =
   </Section>
 
   <Section id="sources" title="Supported data sources">
-    <ul class="source-list">
+    <ul class="source-grid">
       {
         sources.map((s) => (
-          <li class="source-item">
+          <li class="source-card">
             <span class="source-name">{s.name}</span>
             <StatusBadge variant={s.status}>{statusLabels[s.status]}</StatusBadge>
           </li>
         ))
       }
     </ul>
+    <p class="source-footnote">
+      Support status reflects importer maturity, not model capability.
+    </p>
   </Section>
 
   <Section id="privacy" title="Local-first by design." alt>
     <div class="privacy-highlight">
+      <p class="privacy-emphasis">
+        No account. No cloud upload by default. Your AI history stays on your
+        device.
+      </p>
       <ul class="prose-list">
         <li>Chatilus does not upload your conversation data by default.</li>
         <li>Imported conversations are stored locally on your device.</li>
@@ -210,11 +218,11 @@ const pageDescription =
   <Section id="faq" title="FAQ" alt>
     <div class="faq-list">
       {
-        faqs.map((item) => (
-          <article class="faq-item">
-            <h3 class="faq-q">{item.q}</h3>
+        faqs.map((item, index) => (
+          <details class="faq-details" open={index === 0}>
+            <summary class="faq-summary">{item.q}</summary>
             <p class="faq-a">{item.a}</p>
-          </article>
+          </details>
         ))
       }
     </div>
@@ -226,7 +234,10 @@ const pageDescription =
 <style>
   .hero {
     padding: 3.5rem 0 4rem;
-    background: #ffffff;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08), transparent 32%),
+      radial-gradient(circle at 80% 10%, rgba(14, 165, 233, 0.06), transparent 28%),
+      #ffffff;
     border-bottom: 1px solid #e2e8f0;
   }
 
@@ -278,28 +289,6 @@ const pageDescription =
     font-size: 0.9rem;
     color: #64748b;
     line-height: 1.55;
-  }
-
-  .source-list {
-    display: grid;
-    gap: 0.625rem;
-    max-width: 28rem;
-  }
-
-  .source-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.75rem 1rem;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-  }
-
-  .source-name {
-    font-weight: 550;
-    color: #0f172a;
   }
 
   .download-note {

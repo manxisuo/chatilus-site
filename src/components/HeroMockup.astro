@@ -10,33 +10,64 @@
       <span class="mockup-dot"></span>
       <span class="mockup-title">Chatilus</span>
     </div>
+    <div class="mockup-toolbar">
+      <span class="mockup-search"></span>
+      <span class="mockup-toolbar-btn"></span>
+      <span class="mockup-toolbar-btn mockup-toolbar-btn--accent"></span>
+    </div>
     <div class="mockup-body">
       <aside class="mockup-sidebar">
-        <div class="mockup-sidebar-head"></div>
-        <div class="mockup-line mockup-line--short"></div>
-        <div class="mockup-line"></div>
-        <div class="mockup-line mockup-line--active"></div>
-        <div class="mockup-line"></div>
-        <div class="mockup-line mockup-line--short"></div>
-        <div class="mockup-line"></div>
+        <div class="mockup-sidebar-label"></div>
+        <div class="mockup-conv mockup-conv--active">
+          <span class="mockup-conv-title"></span>
+          <span class="mockup-conv-meta"></span>
+        </div>
+        <div class="mockup-conv">
+          <span class="mockup-conv-title mockup-conv-title--short"></span>
+          <span class="mockup-conv-meta"></span>
+        </div>
+        <div class="mockup-conv">
+          <span class="mockup-conv-title"></span>
+          <span class="mockup-conv-meta"></span>
+        </div>
+        <div class="mockup-conv">
+          <span class="mockup-conv-title mockup-conv-title--short"></span>
+          <span class="mockup-conv-meta"></span>
+        </div>
       </aside>
       <main class="mockup-main">
-        <div class="mockup-msg mockup-msg--user">
-          <div class="mockup-bubble"></div>
+        <div class="mockup-msg">
+          <span class="mockup-role mockup-role--user">You</span>
+          <div class="mockup-bubble mockup-bubble--user"></div>
         </div>
-        <div class="mockup-msg mockup-msg--ai">
-          <div class="mockup-bubble mockup-bubble--wide"></div>
-          <div class="mockup-bubble mockup-bubble--medium"></div>
+        <div class="mockup-msg">
+          <span class="mockup-role mockup-role--ai">Assistant</span>
+          <div class="mockup-bubble mockup-bubble--ai mockup-bubble--wide"></div>
+          <div class="mockup-bubble mockup-bubble--ai mockup-bubble--medium"></div>
         </div>
-        <div class="mockup-msg mockup-msg--user">
-          <div class="mockup-bubble mockup-bubble--medium"></div>
+        <div class="mockup-msg">
+          <span class="mockup-role mockup-role--user">You</span>
+          <div class="mockup-bubble mockup-bubble--user mockup-bubble--medium"></div>
         </div>
       </main>
       <aside class="mockup-panel">
-        <div class="mockup-panel-block"></div>
-        <div class="mockup-line mockup-line--short"></div>
-        <div class="mockup-line"></div>
-        <div class="mockup-line mockup-line--short"></div>
+        <div class="mockup-panel-label"></div>
+        <div class="mockup-meta-row">
+          <span class="mockup-meta-key"></span>
+          <span class="mockup-meta-val"></span>
+        </div>
+        <div class="mockup-meta-row">
+          <span class="mockup-meta-key mockup-meta-key--short"></span>
+          <span class="mockup-meta-val mockup-meta-val--short"></span>
+        </div>
+        <div class="mockup-meta-row">
+          <span class="mockup-meta-key"></span>
+          <span class="mockup-meta-val"></span>
+        </div>
+        <div class="mockup-tag-row">
+          <span class="mockup-tag"></span>
+          <span class="mockup-tag"></span>
+        </div>
       </aside>
     </div>
   </div>
@@ -79,98 +110,207 @@
     letter-spacing: 0.01em;
   }
 
+  .mockup-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.625rem;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .mockup-search {
+    flex: 1;
+    height: 14px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+  }
+
+  .mockup-toolbar-btn {
+    width: 28px;
+    height: 14px;
+    border-radius: 4px;
+    background: #e2e8f0;
+    flex-shrink: 0;
+  }
+
+  .mockup-toolbar-btn--accent {
+    background: #dbeafe;
+    border: 1px solid #bfdbfe;
+  }
+
   .mockup-body {
     display: grid;
-    grid-template-columns: 22% 1fr 20%;
-    min-height: 220px;
+    grid-template-columns: 24% 1fr 22%;
+    min-height: 240px;
   }
 
   .mockup-sidebar,
   .mockup-panel {
-    padding: 0.75rem;
+    padding: 0.625rem;
     background: #f8fafc;
-    border-right: 1px solid #e2e8f0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.375rem;
+  }
+
+  .mockup-sidebar {
+    border-right: 1px solid #e2e8f0;
   }
 
   .mockup-panel {
-    border-right: none;
     border-left: 1px solid #e2e8f0;
   }
 
-  .mockup-sidebar-head {
-    height: 10px;
-    width: 60%;
-    border-radius: 3px;
-    background: #e2e8f0;
-    margin-bottom: 0.25rem;
-  }
-
-  .mockup-line {
-    height: 8px;
-    border-radius: 3px;
-    background: #e2e8f0;
-    width: 85%;
-  }
-
-  .mockup-line--short {
-    width: 55%;
-  }
-
-  .mockup-line--active {
+  .mockup-sidebar-label,
+  .mockup-panel-label {
+    height: 7px;
+    width: 45%;
+    border-radius: 2px;
     background: #cbd5e1;
-    width: 90%;
+    margin-bottom: 0.125rem;
+  }
+
+  .mockup-conv {
+    padding: 0.375rem 0.5rem;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .mockup-conv--active {
+    background: #e8f0f8;
+    border: 1px solid #cbd5e1;
+  }
+
+  .mockup-conv-title {
+    height: 6px;
+    width: 88%;
+    border-radius: 2px;
+    background: #cbd5e1;
+  }
+
+  .mockup-conv-title--short {
+    width: 62%;
+  }
+
+  .mockup-conv-meta {
+    height: 4px;
+    width: 40%;
+    border-radius: 2px;
+    background: #e2e8f0;
   }
 
   .mockup-main {
-    padding: 0.75rem;
+    padding: 0.625rem 0.75rem;
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: 0.5rem;
     background: #ffffff;
   }
 
   .mockup-msg {
     display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
   }
 
-  .mockup-msg--user {
-    justify-content: flex-end;
+  .mockup-role {
+    font-size: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .mockup-role--user {
+    color: #64748b;
+    align-self: flex-end;
+  }
+
+  .mockup-role--ai {
+    color: #94a3b8;
   }
 
   .mockup-bubble {
-    height: 28px;
-    width: 45%;
-    border-radius: 6px;
-    background: #e2e8f0;
+    border-radius: 5px;
+    height: 22px;
   }
 
-  .mockup-msg--user .mockup-bubble {
+  .mockup-bubble--user {
+    width: 48%;
     background: #dbeafe;
+    align-self: flex-end;
+  }
+
+  .mockup-bubble--ai {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
   }
 
   .mockup-bubble--wide {
-    width: 72%;
-    margin-bottom: 0.375rem;
+    width: 78%;
   }
 
   .mockup-bubble--medium {
-    width: 52%;
+    width: 55%;
+    height: 16px;
   }
 
-  .mockup-panel-block {
-    height: 36px;
-    border-radius: 4px;
+  .mockup-meta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-bottom: 0.375rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .mockup-meta-row:last-of-type {
+    border-bottom: none;
+  }
+
+  .mockup-meta-key {
+    height: 5px;
+    width: 50%;
+    border-radius: 2px;
+    background: #cbd5e1;
+  }
+
+  .mockup-meta-key--short {
+    width: 35%;
+  }
+
+  .mockup-meta-val {
+    height: 5px;
+    width: 75%;
+    border-radius: 2px;
     background: #e2e8f0;
-    margin-bottom: 0.25rem;
+  }
+
+  .mockup-meta-val--short {
+    width: 55%;
+  }
+
+  .mockup-tag-row {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.125rem;
+  }
+
+  .mockup-tag {
+    height: 12px;
+    width: 28px;
+    border-radius: 3px;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
   }
 
   @media (max-width: 640px) {
     .mockup-body {
       grid-template-columns: 26% 1fr 24%;
-      min-height: 180px;
+      min-height: 200px;
     }
   }
 </style>
