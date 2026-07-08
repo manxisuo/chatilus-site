@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+---
+
+<BaseLayout
+  lang="zh-CN"
+  title="更新日志"
+  description="Chatilus 更新日志 — 敬请期待。"
+  canonical="https://chatilus.app/zh/changelog"
+>
+  <Header />
+  <main class="page-main">
+    <div class="container">
+      <h1 class="page-title">更新日志</h1>
+      <p class="page-lead">
+        随着 Windows 内测逐步发布，这里会同步更新公开的版本说明。
+      </p>
+      <p class="placeholder-note">目前没有公开版本。</p>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+

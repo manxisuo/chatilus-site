@@ -1,17 +1,28 @@
 ---
 import { GITHUB_URL } from "../config";
+
+const pathname = Astro.url.pathname;
+const isZh = pathname === "/zh" || pathname.startsWith("/zh/");
+const privacyHref = isZh ? "/zh/privacy" : "/privacy";
+
+const footerPrivacyLabel = isZh ? "隐私" : "Privacy";
+const footerContactLabel = isZh ? "联系" : "Contact";
+
+const footerCopy = isZh
+  ? "本地优先的 AI 对话历史浏览器。"
+  : "Local-first AI conversation history browser.";
 ---
 
 <footer class="footer">
   <div class="container footer-inner">
     <div class="footer-brand">
       <strong>Chatilus</strong>
-      <p>Local-first AI conversation history browser.</p>
+      <p>{footerCopy}</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="/privacy">Privacy</a>
+      <a href={privacyHref}>{footerPrivacyLabel}</a>
       <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="mailto:hello@chatilus.app">Contact</a>
+      <a href="mailto:hello@chatilus.app">{footerContactLabel}</a>
     </nav>
     <p class="footer-copy">&copy; 2026 Manxisuo</p>
   </div>

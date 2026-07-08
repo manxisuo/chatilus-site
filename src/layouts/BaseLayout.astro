@@ -6,6 +6,7 @@ interface Props {
   description?: string;
   canonical?: string;
   ogType?: string;
+  lang?: string;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   description = "Import, search, browse and organize your AI conversation history locally.",
   canonical = "https://chatilus.app",
   ogType = "website",
+  lang = "en",
 } = Astro.props;
 
 const fullTitle =
@@ -22,7 +24,7 @@ const fullTitle =
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -40,5 +42,53 @@ const fullTitle =
   </head>
   <body>
     <slot />
+
+    <!--
+      Default language:
+      - If user explicitly chooses via the header switch, remember in localStorage.
+      - Otherwise, use browser language (zh* => Chinese; otherwise English).
+
+      Note: this site is static; this redirect is client-side.
+    -->
+    <script is:inline>
+      {`
+      (function () {
+        try {
+          var saved = localStorage.getItem("chatilus-lang");
+          var browser = (navigator.language || "").toLowerCase();
+          var desired = saved === "zh" || saved === "en"
+            ? saved
+            : browser.startsWith("zh")
+              ? "zh"
+              : "en";
+
+          var path = window.location.pathname || "/";
+          var isZh = path === "/zh" || path.startsWith("/zh/");
+          var current = isZh ? "zh" : "en";
+          if (desired === current) return;
+
+          var target;
+          if (desired === "zh") {
+            target = path === "/" ? "/zh" : "/zh" + path;
+          } else {
+            if (path === "/zh") {
+              target = "/";
+            } else if (path.startsWith("/zh/")) {
+              // "/zh/docs" -> "/docs"
+              target = "/" + (path.slice(3) || "");
+              if (target === "/") target = "/";
+            } else {
+              target = path;
+            }
+          }
+
+          window.localStorage.setItem("chatilus-lang", desired);
+          window.location.replace(target + window.location.search + window.location.hash);
+        } catch (e) {
+          // Ignore redirect failures (private mode, disabled storage, etc.)
+        }
+      })();
+      `}
+    </script>
   </body>
 </html>

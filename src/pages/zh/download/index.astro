@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+import { RELEASES_URL, BETA_CONTACT_URL } from "../../../config";
+---
+
+<BaseLayout
+  lang="zh-CN"
+  title="下载"
+  description="Chatilus 下载 — Windows 内测敬请期待。"
+  canonical="https://chatilus.app/zh/download"
+>
+  <Header />
+  <main class="page-main">
+    <div class="container">
+      <h1 class="page-title">下载</h1>
+      <p class="page-lead">内测版本即将发布。</p>
+      <div class="download-platforms">
+        <div class="download-row">
+          <strong>Windows Beta</strong>
+          <span>Coming soon</span>
+        </div>
+        <div class="download-row">
+          <strong>macOS</strong>
+          <span>Planned</span>
+        </div>
+        <div class="download-row">
+          <strong>Linux</strong>
+          <span>Planned</span>
+        </div>
+      </div>
+      <div class="download-actions">
+        <a
+          href={RELEASES_URL}
+          class="btn btn--primary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          关注 GitHub Releases
+        </a>
+        <a href={BETA_CONTACT_URL} class="btn btn--secondary">加入内测</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+

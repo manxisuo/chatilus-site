@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
+---
+
+<BaseLayout
+  lang="zh-CN"
+  title="隐私"
+  description="Chatilus 如何对待你的数据 — 本地优先设计。"
+  canonical="https://chatilus.app/zh/privacy"
+>
+  <Header />
+  <main class="page-main">
+    <div class="container">
+      <h1 class="page-title">隐私</h1>
+      <p class="page-lead">
+        Chatilus 以本地导入、本地存储和本地搜索为核心。默认情况下，你的对话数据会留在你的设备上。
+      </p>
+      <div class="privacy-highlight">
+        <ul class="prose-list">
+          <li>Chatilus 默认不上传你的对话内容。</li>
+          <li>导入后的对话会保存在你的设备上。</li>
+          <li>无需账号。</li>
+          <li>除非你明确启用，否则不会调用外部 AI 服务。</li>
+          <li>你始终掌握自己的 AI 历史。</li>
+        </ul>
+      </div>
+      <p class="page-lead" style="margin-top: 1.5rem;">
+        桌面端与本网站的详细隐私说明将在公开发布前补充。
+      </p>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
