@@ -64,4 +64,5 @@ DNS (if the domain is on Cloudflare):
 
 - This site is static.
 - No backend is required.
-- No user data is collected by this site in the current version.
+- Product links point to [manxisuo/chatilus](https://github.com/manxisuo/chatilus).
+- No conversation data is collected by this site; language preference may use localStorage.

@@ -15,9 +15,9 @@ const langPrefix = isZh ? "/zh" : "";
 
 const featuresHref = `${langPrefix}/#features`;
 const sourcesHref = `${langPrefix}/#sources`;
+const docsHref = `${langPrefix}/docs`;
 const privacyHref = `${langPrefix}/privacy`;
 const downloadHref = `${langPrefix}/download`;
-const faqHref = `${langPrefix}/#faq`;
 ---
 
 <header class="header">
@@ -26,9 +26,9 @@ const faqHref = `${langPrefix}/#faq`;
     <nav class="nav" aria-label="Main">
       <a href={featuresHref}>{isZh ? "功能" : "Features"}</a>
       <a href={sourcesHref}>{isZh ? "数据源" : "Sources"}</a>
+      <a href={docsHref}>{isZh ? "文档" : "Docs"}</a>
       <a href={privacyHref}>{isZh ? "隐私" : "Privacy"}</a>
-      <a href={downloadHref}>{isZh ? "下载" : "Download"}</a>
-      <a href={faqHref}>{isZh ? "常见问题" : "FAQ"}</a>
+      <a href={downloadHref} class="nav-cta">{isZh ? "下载" : "Download"}</a>
       <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
       <span class="lang-sep" aria-hidden="true">·</span>
       <span class="lang-switch" aria-label="Language">
@@ -56,9 +56,9 @@ const faqHref = `${langPrefix}/#faq`;
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(248, 250, 252, 0.92);
-    border-bottom: 1px solid #e2e8f0;
-    backdrop-filter: blur(8px);
+    background: rgba(244, 247, 251, 0.88);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(10px);
   }
 
   .header-inner {
@@ -73,16 +73,17 @@ const faqHref = `${langPrefix}/#faq`;
   }
 
   .brand {
+    font-family: var(--font-display);
     font-weight: 700;
-    font-size: 1.0625rem;
-    letter-spacing: -0.02em;
-    color: #0f172a;
+    font-size: 1.125rem;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
     text-decoration: none;
   }
 
   .brand:hover {
     text-decoration: none;
-    color: #0369a1;
+    color: var(--color-accent);
   }
 
   .nav {
@@ -94,19 +95,24 @@ const faqHref = `${langPrefix}/#faq`;
 
   .nav a {
     font-size: 0.875rem;
-    font-weight: 500;
-    color: #475569;
+    font-weight: 550;
+    color: var(--color-ink-soft);
     text-decoration: none;
     padding: 0.25rem 0;
   }
 
   .nav a:hover {
-    color: #0f172a;
+    color: var(--color-ink);
     text-decoration: none;
   }
 
+  .nav-cta {
+    font-weight: 650 !important;
+    color: var(--color-ink) !important;
+  }
+
   .lang-sep {
-    color: #94a3b8;
+    color: var(--color-faint);
     padding: 0 0.25rem;
     font-size: 0.875rem;
     user-select: none;
@@ -121,16 +127,16 @@ const faqHref = `${langPrefix}/#faq`;
   .lang-switch a {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #64748b;
+    color: var(--color-muted);
     padding: 0.25rem 0;
   }
 
   .lang-switch a:hover {
-    color: #0f172a;
+    color: var(--color-ink);
   }
 
   .lang-active {
-    color: #0f172a !important;
+    color: var(--color-ink) !important;
     text-decoration: underline;
     text-underline-offset: 3px;
   }

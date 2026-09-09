@@ -2,11 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { RELEASES_URL } from "../../config";
 ---
 
 <BaseLayout
   title="Changelog"
-  description="Chatilus release history — coming soon."
+  description="Chatilus release history — what changed in each public build."
   canonical="https://chatilus.app/changelog"
 >
   <Header />
@@ -14,10 +15,51 @@ import Footer from "../../components/Footer.astro";
     <div class="container">
       <h1 class="page-title">Changelog</h1>
       <p class="page-lead">
-        Release notes will be published here as Windows beta builds become
-        available.
+        Highlights from public early-access builds. Full notes and installers live on
+        <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
       </p>
-      <p class="placeholder-note">No public releases yet.</p>
+
+      <article class="release">
+        <div class="release-header">
+          <h2 class="release-version">0.2.0</h2>
+          <time class="release-date" datetime="2026-07-07">2026-07-07</time>
+        </div>
+        <p class="release-section-label">Added</p>
+        <ul class="prose-list">
+          <li>Structured import completion report (summary, jump to search / Timeline)</li>
+          <li>In-app Privacy &amp; Data page</li>
+          <li>Toolbar link to report issues on GitHub</li>
+          <li>Gallery filters: all / generated / uploaded</li>
+          <li>Narrow-window conversation info drawer</li>
+        </ul>
+        <p class="release-section-label">Improved</p>
+        <ul class="prose-list">
+          <li>Importer maturity labels: Stable / Beta / Experimental</li>
+          <li>Markdown typography and sidebar density</li>
+          <li>ChatGPT session timestamp parsing and normalization</li>
+        </ul>
+        <p class="release-section-label">Sources (0.2.0)</p>
+        <ul class="prose-list">
+          <li>ChatGPT — Stable</li>
+          <li>Cursor, Gemini — Beta</li>
+          <li>Codex, Grok, DeepSeek — Experimental</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="release-header">
+          <h2 class="release-version">0.1.0</h2>
+          <time class="release-date" datetime="2026-06">2026-06 and earlier</time>
+        </div>
+        <p class="release-section-label">Added</p>
+        <ul class="prose-list">
+          <li>Multi-source AI conversation import</li>
+          <li>Conversation list, detail view, and FTS5 full-text search</li>
+          <li>Image gallery and monthly Timeline</li>
+          <li>Favorites, tags, and Markdown export</li>
+          <li>Light / dark / system theme and bilingual UI</li>
+        </ul>
+      </article>
     </div>
   </main>
   <Footer />

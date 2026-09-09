@@ -2,12 +2,13 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
+import { RELEASES_URL } from "../../../config";
 ---
 
 <BaseLayout
   lang="zh-CN"
   title="更新日志"
-  description="Chatilus 更新日志 — 敬请期待。"
+  description="Chatilus 版本更新记录 — 各公开构建的主要变更。"
   canonical="https://chatilus.app/zh/changelog"
 >
   <Header />
@@ -15,11 +16,52 @@ import Footer from "../../../components/Footer.astro";
     <div class="container">
       <h1 class="page-title">更新日志</h1>
       <p class="page-lead">
-        随着 Windows 内测逐步发布，这里会同步更新公开的版本说明。
+        早期内测公开版本的要点摘要。完整说明与安装包见
+        <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub Releases</a>。
       </p>
-      <p class="placeholder-note">目前没有公开版本。</p>
+
+      <article class="release">
+        <div class="release-header">
+          <h2 class="release-version">0.2.0</h2>
+          <time class="release-date" datetime="2026-07-07">2026-07-07</time>
+        </div>
+        <p class="release-section-label">新增</p>
+        <ul class="prose-list">
+          <li>导入完成结构化报告（统计摘要、「开始搜索」「打开 Timeline」）</li>
+          <li>应用内「隐私与数据」说明页</li>
+          <li>工具栏「反馈问题」入口（GitHub Issues）</li>
+          <li>图库图片类型筛选：全部 / 仅生成 / 仅上传</li>
+          <li>窄窗口下对话信息 Drawer 入口</li>
+        </ul>
+        <p class="release-section-label">改进</p>
+        <ul class="prose-list">
+          <li>导入数据源成熟度标签：Stable / Beta / Experimental</li>
+          <li>消息区 Markdown 字体层级与侧栏密度</li>
+          <li>ChatGPT 会话时间戳解析与归一化</li>
+        </ul>
+        <p class="release-section-label">数据源（0.2.0）</p>
+        <ul class="prose-list">
+          <li>ChatGPT — Stable</li>
+          <li>Cursor、Gemini — Beta</li>
+          <li>Codex、Grok、DeepSeek — Experimental</li>
+        </ul>
+      </article>
+
+      <article class="release">
+        <div class="release-header">
+          <h2 class="release-version">0.1.0</h2>
+          <time class="release-date" datetime="2026-06">2026-06 及更早</time>
+        </div>
+        <p class="release-section-label">新增</p>
+        <ul class="prose-list">
+          <li>多源 AI 对话导入</li>
+          <li>会话列表、详情与 FTS5 全文搜索</li>
+          <li>图片图库与按月 Timeline</li>
+          <li>收藏、标签与 Markdown 导出</li>
+          <li>浅色 / 深色 / 跟随系统主题，中英文界面</li>
+        </ul>
+      </article>
     </div>
   </main>
   <Footer />
 </BaseLayout>
-

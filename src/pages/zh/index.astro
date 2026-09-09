@@ -5,7 +5,7 @@ import Footer from "../../components/Footer.astro";
 import Section from "../../components/Section.astro";
 import StatusBadge from "../../components/StatusBadge.astro";
 import HeroMockup from "../../components/HeroMockup.astro";
-import { GITHUB_URL, RELEASES_URL, BETA_CONTACT_URL } from "../../config";
+import { GITHUB_URL, RELEASES_URL, ISSUES_URL } from "../../config";
 
 const features = [
   {
@@ -47,9 +47,9 @@ const sources = [
   { name: "Cursor", status: "beta" as const },
   { name: "Gemini", status: "beta" as const },
   { name: "Codex", status: "experimental" as const },
+  { name: "Grok", status: "experimental" as const },
+  { name: "DeepSeek", status: "experimental" as const },
   { name: "Claude", status: "planned" as const },
-  { name: "NotebookLM", status: "planned" as const },
-  { name: "Perplexity", status: "researching" as const },
 ];
 
 const faqs = [
@@ -59,23 +59,23 @@ const faqs = [
   },
   {
     q: "我的数据会上传吗？",
-    a: "默认不会。Chatilus 以本地导入、本地存储与本地搜索为核心设计。",
+    a: "默认不会。Chatilus 以本地导入、本地存储与本地搜索为核心。当前版本不调用外部 AI API，也不收集 telemetry。",
   },
   {
     q: "支持哪些数据源？",
-    a: "ChatGPT 是主要稳定目标。Cursor 与 Gemini 处于 Beta。Claude、NotebookLM 与 Perplexity 等来源计划支持或正在评估中。",
+    a: "ChatGPT 为 Stable。Cursor 与 Gemini 为 Beta。Codex、Grok、DeepSeek 为 Experimental。Claude 在规划中。",
   },
   {
     q: "数据存在哪里？",
-    a: "导入的数据会保存在你的设备上，使用本地 SQLite 数据库。",
+    a: "导入的数据保存在本机 SQLite 数据库中。Windows 下通常位于应用数据目录；可在应用内「隐私与数据」查看实际路径。",
   },
   {
     q: "是否会调用外部 AI API？",
-    a: "默认不会。未来如果引入 AI 辅助功能，也会保持明确的选择与控制。",
+    a: "当前版本不会。未来若引入 AI 辅助功能，也会保持明确的选择与控制。",
   },
   {
     q: "Chatilus 开源吗？",
-    a: "开源与发布计划仍在决定中。当前网站与产品处于早期 Beta 准备阶段。",
+    a: "是的。产品源码在 GitHub：manxisuo/chatilus。",
   },
   {
     q: "它和 ChatLens 是同一个吗？",
@@ -93,7 +93,7 @@ const statusLabels: Record<string, string> = {
 
 const pageTitle = "Chatilus — 本地优先的 AI 对话历史浏览器";
 const pageDescription =
-  "在本地导入、搜索与整理 AI 对话历史。";
+  "在本地导入、搜索与整理 AI 对话历史。Windows 早期内测已开放。";
 ---
 
 <BaseLayout
@@ -107,14 +107,22 @@ const pageDescription =
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
+        <p class="hero-eyebrow">早期内测 · v0.2.x</p>
         <h1 class="hero-title">Chatilus</h1>
-        <p class="hero-tagline">面向你的 AI 对话历史：本地优先浏览器。</p>
+        <p class="hero-tagline">Browse your AI memory — 本地优先。</p>
         <p class="hero-subtitle">
-          导入来自 ChatGPT、Cursor 和 Gemini 的对话（更多数据源在规划中）。在本地检索、
-          浏览、整理，并重新发现你的 AI 记忆。
+          导入来自 ChatGPT、Cursor 和 Gemini 的对话，在本地检索、浏览、整理，
+          并重新发现你的 AI 记忆。
         </p>
         <div class="hero-actions">
-          <a href="#download" class="btn btn--primary">加入 Windows Beta</a>
+          <a
+            href={RELEASES_URL}
+            class="btn btn--primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            下载 Windows 版
+          </a>
           <a
             href={GITHUB_URL}
             class="btn btn--secondary"
@@ -131,7 +139,7 @@ const pageDescription =
     </div>
   </section>
 
-  <Section title="你的 AI 对话分散在各处。" >
+  <Section title="你的 AI 对话分散在各处。">
     <ul class="prose-list">
       <li>ChatGPT、Cursor、Gemini 等工具各自保存着自己的历史。</li>
       <li>搜索能力有限。</li>
@@ -140,7 +148,7 @@ const pageDescription =
     </ul>
   </Section>
 
-  <Section id="features" title="把你的 AI 历史放在一个本地位置。">
+  <Section id="features" title="把你的 AI 历史放在一个本地位置。" alt>
     <div class="card-grid">
       {
         features.map((f) => (
@@ -178,7 +186,7 @@ const pageDescription =
         <li>Chatilus 默认不上传你的对话内容。</li>
         <li>导入后的对话会保存在你的设备上。</li>
         <li>无需账号。</li>
-        <li>除非你明确启用，否则不会调用外部 AI 服务。</li>
+        <li>当前版本不调用外部 AI API，也不收集 telemetry。</li>
         <li>你始终掌握自己的 AI 历史。</li>
       </ul>
     </div>
@@ -186,20 +194,23 @@ const pageDescription =
 
   <Section id="download" title="下载">
     <div class="download-platforms">
-      <div class="download-row">
-        <strong>Windows Beta</strong>
-        <span>Coming soon</span>
+      <div class="download-row download-row--available">
+        <strong>Windows 10 / 11</strong>
+        <span>早期内测可用</span>
       </div>
       <div class="download-row">
         <strong>macOS</strong>
-        <span>Planned</span>
+        <span>暂未正式支持</span>
       </div>
       <div class="download-row">
         <strong>Linux</strong>
-        <span>Planned</span>
+        <span>暂未正式支持</span>
       </div>
     </div>
-    <p class="download-note">Beta build coming soon.</p>
+    <p class="download-note">
+      请从 GitHub Releases 下载最新的 <code>.msi</code> 或 <code>.exe</code> 安装包。
+      欢迎通过 Issues 反馈（请勿粘贴完整对话内容）。
+    </p>
     <div class="download-actions">
       <a
         href={RELEASES_URL}
@@ -207,9 +218,16 @@ const pageDescription =
         target="_blank"
         rel="noopener noreferrer"
       >
-        关注 GitHub Releases
+        下载 Windows 安装包
       </a>
-      <a href={BETA_CONTACT_URL} class="btn btn--secondary">加入内测</a>
+      <a
+        href={ISSUES_URL}
+        class="btn btn--secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        反馈问题
+      </a>
     </div>
   </Section>
 
@@ -231,12 +249,12 @@ const pageDescription =
 
 <style>
   .hero {
-    padding: 3.5rem 0 4rem;
+    padding: 3.75rem 0 4.25rem;
     background:
-      radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08), transparent 32%),
-      radial-gradient(circle at 80% 10%, rgba(14, 165, 233, 0.06), transparent 28%),
+      radial-gradient(circle at 18% 18%, rgba(14, 165, 233, 0.1), transparent 34%),
+      radial-gradient(circle at 82% 8%, rgba(15, 23, 42, 0.05), transparent 30%),
       #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .hero-grid {
@@ -246,25 +264,37 @@ const pageDescription =
     align-items: center;
   }
 
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 0.85rem;
+  }
+
   .hero-title {
-    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    color: #0f172a;
+    letter-spacing: -0.045em;
+    color: var(--color-ink);
     margin-bottom: 0.75rem;
   }
 
   .hero-tagline {
-    font-size: clamp(1.125rem, 2.5vw, 1.375rem);
-    font-weight: 550;
-    color: #1e293b;
-    line-height: 1.55;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.6vw, 1.5rem);
+    font-weight: 600;
+    color: var(--color-ink);
+    line-height: 1.45;
     margin-bottom: 0.875rem;
   }
 
   .hero-subtitle {
-    font-size: 1rem;
-    color: #475569;
+    font-size: 1.0625rem;
+    color: var(--color-ink-soft);
     line-height: 1.75;
     margin-bottom: 1.75rem;
     max-width: 32rem;
@@ -277,22 +307,31 @@ const pageDescription =
   }
 
   .feature-title {
+    font-family: var(--font-display);
     font-size: 0.975rem;
-    font-weight: 600;
-    color: #0f172a;
+    font-weight: 650;
+    color: var(--color-ink);
     margin-bottom: 0.375rem;
   }
 
   .feature-body {
-    font-size: 0.9rem;
-    color: #64748b;
+    font-size: 0.95rem;
+    color: var(--color-muted);
     line-height: 1.55;
   }
 
   .download-note {
     font-size: 0.9375rem;
-    color: #64748b;
+    color: var(--color-muted);
     margin-bottom: 1.25rem;
+    max-width: 40rem;
+  }
+
+  .download-note code {
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: #e2e8f0;
   }
 
   @media (max-width: 768px) {
@@ -305,4 +344,3 @@ const pageDescription =
     }
   }
 </style>
-

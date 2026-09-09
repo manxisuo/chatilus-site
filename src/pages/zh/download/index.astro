@@ -2,32 +2,35 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
-import { RELEASES_URL, BETA_CONTACT_URL } from "../../../config";
+import { RELEASES_URL, ISSUES_URL, GITHUB_URL } from "../../../config";
 ---
 
 <BaseLayout
   lang="zh-CN"
   title="下载"
-  description="Chatilus 下载 — Windows 内测敬请期待。"
+  description="下载 Chatilus Windows 版 — 早期内测安装包见 GitHub Releases。"
   canonical="https://chatilus.app/zh/download"
 >
   <Header />
   <main class="page-main">
     <div class="container">
       <h1 class="page-title">下载</h1>
-      <p class="page-lead">内测版本即将发布。</p>
+      <p class="page-lead">
+        Windows 早期内测（v0.2.x）现已开放。从 GitHub Releases 安装后，导入 ChatGPT
+        官方导出即可开始使用。
+      </p>
       <div class="download-platforms">
-        <div class="download-row">
-          <strong>Windows Beta</strong>
-          <span>Coming soon</span>
+        <div class="download-row download-row--available">
+          <strong>Windows 10 / 11</strong>
+          <span>早期内测可用</span>
         </div>
         <div class="download-row">
           <strong>macOS</strong>
-          <span>Planned</span>
+          <span>暂未正式支持</span>
         </div>
         <div class="download-row">
           <strong>Linux</strong>
-          <span>Planned</span>
+          <span>暂未正式支持</span>
         </div>
       </div>
       <div class="download-actions">
@@ -37,12 +40,30 @@ import { RELEASES_URL, BETA_CONTACT_URL } from "../../../config";
           target="_blank"
           rel="noopener noreferrer"
         >
-          关注 GitHub Releases
+          从 Releases 下载
         </a>
-        <a href={BETA_CONTACT_URL} class="btn btn--secondary">加入内测</a>
+        <a
+          href={ISSUES_URL}
+          class="btn btn--secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          反馈问题
+        </a>
+      </div>
+      <div class="content-block" style="margin-top: 2.5rem;">
+        <h2>安装后</h2>
+        <div class="steps">
+          <div class="step">打开 Chatilus，点击<strong>导入数据</strong>。</div>
+          <div class="step">选择 <strong>ChatGPT</strong>，再选择官方导出 ZIP 或解压目录。</div>
+          <div class="step">开始浏览、搜索与整理你的本地对话库。</div>
+        </div>
+        <p class="page-note">
+          源码与自行构建说明：
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">github.com/manxisuo/chatilus</a>
+        </p>
       </div>
     </div>
   </main>
   <Footer />
 </BaseLayout>
-

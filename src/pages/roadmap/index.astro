@@ -2,11 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { GITHUB_URL } from "../../config";
 ---
 
 <BaseLayout
   title="Roadmap"
-  description="Chatilus product roadmap — coming soon."
+  description="Where Chatilus is headed — local archive, retrieval, organization, and optional insight."
   canonical="https://chatilus.app/roadmap"
 >
   <Header />
@@ -14,11 +15,64 @@ import Footer from "../../components/Footer.astro";
     <div class="container">
       <h1 class="page-title">Roadmap</h1>
       <p class="page-lead">
-        Planned features and platform support will be summarized here. The
-        current focus is a stable Windows beta with ChatGPT import and local
-        search.
+        Chatilus aims to be the default place you go when you need to find something
+        you once worked through with AI — not a notes app, and not a cloud memory
+        service.
       </p>
-      <p class="placeholder-note">Detailed roadmap coming soon.</p>
+
+      <div class="content-block">
+        <h2>Product layers</h2>
+        <div class="roadmap-list">
+          <div class="roadmap-item">
+            <span class="roadmap-status">Strong</span>
+            <div>
+              <h3>Archive</h3>
+              <p>Multi-source import, browse, FTS search, gallery, filters, export.</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-status">Growing</span>
+            <div>
+              <h3>Retrieve</h3>
+              <p>Cross-source, cross-time search with enough context to jump back into the thread.</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-status">Next</span>
+            <div>
+              <h3>Organize</h3>
+              <p>Timeline depth, then Workspace / Project views that group related work.</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-status">Later</span>
+            <div>
+              <h3>Insight</h3>
+              <p>
+                Optional AI-assisted summaries only when every claim stays linked to
+                original evidence.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>Near-term focus</h2>
+        <ul class="prose-list">
+          <li>Polish Timeline: denser monthly review, topic and source drill-down</li>
+          <li>Workspace / Project grouping across sources</li>
+          <li>More reliable importers, especially Claude when export samples are available</li>
+          <li>Official macOS / Linux support when Windows early access is solid</li>
+        </ul>
+      </div>
+
+      <p class="page-note">
+        Living technical roadmap:
+        <a href={`${GITHUB_URL}/blob/main/ROADMAP.md`} target="_blank" rel="noopener noreferrer"
+          >ROADMAP.md on GitHub</a
+        >.
+      </p>
     </div>
   </main>
   <Footer />

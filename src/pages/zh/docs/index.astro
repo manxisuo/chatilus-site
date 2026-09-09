@@ -2,12 +2,13 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
+import { RELEASES_URL, GITHUB_URL, ISSUES_URL } from "../../../config";
 ---
 
 <BaseLayout
   lang="zh-CN"
   title="文档"
-  description="Chatilus 文档 — 敬请期待。"
+  description="Chatilus 快速入门 — 导入、搜索、浏览与管理你的 AI 对话库。"
   canonical="https://chatilus.app/zh/docs"
 >
   <Header />
@@ -15,11 +16,65 @@ import Footer from "../../../components/Footer.astro";
     <div class="container">
       <h1 class="page-title">文档</h1>
       <p class="page-lead">
-        关于导入、浏览与管理 AI 对话库的说明将发布在这里。
+        面向 Windows 早期内测版本的快速入门。后续会继续补充更完整的指南。
       </p>
-      <p class="placeholder-note">该部分正在准备中。</p>
+
+      <div class="content-block">
+        <h2>开始使用</h2>
+        <div class="steps">
+          <div class="step">
+            从
+            <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+            下载最新 Windows 安装包（<code>.msi</code> 或 <code>.exe</code>）。
+          </div>
+          <div class="step">安装并启动 Chatilus。</div>
+          <div class="step">点击<strong>导入数据</strong>，选择对应来源。</div>
+          <div class="step">浏览对话、搜索消息、查看图片，并用 Timeline 按月回顾。</div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>导入 ChatGPT</h2>
+        <p>
+          在 ChatGPT 中申请数据导出，就绪后下载 ZIP。在 Chatilus 中选择
+          <strong>ChatGPT</strong>，再选择 ZIP 或解压目录。ChatGPT 是目前最稳定的导入路径。
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>其他数据源</h2>
+        <p>
+          <strong>Cursor</strong> 与 <strong>Gemini</strong>（Google Takeout）为 Beta。
+          Codex、Grok、DeepSeek 为实验性支持，可能不够稳定。
+          导入器中的状态标签反映成熟度，而非模型能力。
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>搜索、图库与 Timeline</h2>
+        <p>
+          全文搜索在本机 SQLite 上完成。图片画廊汇总导入对话中的图片。Timeline
+          按月份聚合活动，方便回顾一段时间里的工作痕迹。
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>导出与整理</h2>
+        <p>
+          可收藏对话或消息、添加标签，并在需要时将对话导出为 Markdown。
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>反馈</h2>
+        <p>
+          请通过
+          <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+          报告问题（请勿粘贴完整对话）。源码仓库：
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">manxisuo/chatilus</a>。
+        </p>
+      </div>
     </div>
   </main>
   <Footer />
 </BaseLayout>
-

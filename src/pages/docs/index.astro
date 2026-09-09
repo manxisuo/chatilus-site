@@ -2,11 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { RELEASES_URL, GITHUB_URL, ISSUES_URL } from "../../config";
 ---
 
 <BaseLayout
   title="Documentation"
-  description="Chatilus documentation — coming soon."
+  description="Get started with Chatilus — import, search, browse and manage your AI conversation library."
   canonical="https://chatilus.app/docs"
 >
   <Header />
@@ -14,10 +15,68 @@ import Footer from "../../components/Footer.astro";
     <div class="container">
       <h1 class="page-title">Documentation</h1>
       <p class="page-lead">
-        Guides for importing, browsing and managing your AI conversation library
-        will be published here.
+        Quick start for the Windows early access build. More guides will grow here
+        as the product matures.
       </p>
-      <p class="placeholder-note">This section is under preparation.</p>
+
+      <div class="content-block">
+        <h2>Getting started</h2>
+        <div class="steps">
+          <div class="step">
+            Download the latest Windows installer from
+            <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+            (<code>.msi</code> or <code>.exe</code>).
+          </div>
+          <div class="step">Install and launch Chatilus.</div>
+          <div class="step">Click <strong>Import data</strong> and choose a source.</div>
+          <div class="step">Browse conversations, search messages, review images, and use Timeline.</div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>Import ChatGPT</h2>
+        <p>
+          In ChatGPT, request a data export, then download the ZIP when it is ready.
+          In Chatilus, choose <strong>ChatGPT</strong> and select the ZIP or the
+          unzipped folder. ChatGPT import is the primary stable path.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>Other sources</h2>
+        <p>
+          <strong>Cursor</strong> and <strong>Gemini</strong> (Google Takeout) are in beta.
+          Codex, Grok and DeepSeek are experimental — expect rough edges.
+          Status labels in the importer reflect maturity, not model quality.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>Search, gallery, Timeline</h2>
+        <p>
+          Full-text search runs locally against your SQLite library. The image gallery
+          collects pictures from imported chats. Timeline groups activity by month so
+          you can revisit work over time.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>Export and organize</h2>
+        <p>
+          Favorite conversations or messages, add tags, and export a thread to Markdown
+          when you need a portable copy.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>Feedback</h2>
+        <p>
+          Report bugs via
+          <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+          Please do not paste full chat transcripts. Source repository:
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">manxisuo/chatilus</a>.
+        </p>
+      </div>
     </div>
   </main>
   <Footer />

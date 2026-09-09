@@ -2,31 +2,34 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-import { RELEASES_URL, BETA_CONTACT_URL } from "../../config";
+import { RELEASES_URL, ISSUES_URL, GITHUB_URL } from "../../config";
 ---
 
 <BaseLayout
   title="Download"
-  description="Download Chatilus — Windows beta coming soon."
+  description="Download Chatilus for Windows — early access builds on GitHub Releases."
   canonical="https://chatilus.app/download"
 >
   <Header />
   <main class="page-main">
     <div class="container">
       <h1 class="page-title">Download</h1>
-      <p class="page-lead">Beta build coming soon.</p>
+      <p class="page-lead">
+        Windows early access (v0.2.x) is available now. Install from GitHub
+        Releases, then import your ChatGPT export to get started.
+      </p>
       <div class="download-platforms">
-        <div class="download-row">
-          <strong>Windows Beta</strong>
-          <span>Coming soon</span>
+        <div class="download-row download-row--available">
+          <strong>Windows 10 / 11</strong>
+          <span>Early access available</span>
         </div>
         <div class="download-row">
           <strong>macOS</strong>
-          <span>Planned</span>
+          <span>Not officially supported yet</span>
         </div>
         <div class="download-row">
           <strong>Linux</strong>
-          <span>Planned</span>
+          <span>Not officially supported yet</span>
         </div>
       </div>
       <div class="download-actions">
@@ -34,9 +37,26 @@ import { RELEASES_URL, BETA_CONTACT_URL } from "../../config";
           href={RELEASES_URL}
           class="btn btn--primary"
           target="_blank"
-          rel="noopener noreferrer">Follow GitHub Releases</a
+          rel="noopener noreferrer">Download from Releases</a
         >
-        <a href={BETA_CONTACT_URL} class="btn btn--secondary">Join Beta</a>
+        <a
+          href={ISSUES_URL}
+          class="btn btn--secondary"
+          target="_blank"
+          rel="noopener noreferrer">Report an issue</a
+        >
+      </div>
+      <div class="content-block" style="margin-top: 2.5rem;">
+        <h2>After installing</h2>
+        <div class="steps">
+          <div class="step">Open Chatilus and click <strong>Import data</strong>.</div>
+          <div class="step">Choose <strong>ChatGPT</strong> and select the official export ZIP or unzipped folder.</div>
+          <div class="step">Browse, search, and organize your local library.</div>
+        </div>
+        <p class="page-note">
+          Source and build instructions:
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">github.com/manxisuo/chatilus</a>
+        </p>
       </div>
     </div>
   </main>

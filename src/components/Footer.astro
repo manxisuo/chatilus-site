@@ -1,12 +1,9 @@
 ---
-import { GITHUB_URL } from "../config";
+import { GITHUB_URL, CONTACT_EMAIL } from "../config";
 
 const pathname = Astro.url.pathname;
 const isZh = pathname === "/zh" || pathname.startsWith("/zh/");
-const privacyHref = isZh ? "/zh/privacy" : "/privacy";
-
-const footerPrivacyLabel = isZh ? "隐私" : "Privacy";
-const footerContactLabel = isZh ? "联系" : "Contact";
+const langPrefix = isZh ? "/zh" : "";
 
 const footerCopy = isZh
   ? "本地优先的 AI 对话历史浏览器。"
@@ -20,9 +17,13 @@ const footerCopy = isZh
       <p>{footerCopy}</p>
     </div>
     <nav class="footer-nav" aria-label="Footer">
-      <a href={privacyHref}>{footerPrivacyLabel}</a>
+      <a href={`${langPrefix}/download`}>{isZh ? "下载" : "Download"}</a>
+      <a href={`${langPrefix}/docs`}>{isZh ? "文档" : "Docs"}</a>
+      <a href={`${langPrefix}/changelog`}>{isZh ? "更新日志" : "Changelog"}</a>
+      <a href={`${langPrefix}/roadmap`}>{isZh ? "路线图" : "Roadmap"}</a>
+      <a href={`${langPrefix}/privacy`}>{isZh ? "隐私" : "Privacy"}</a>
       <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="mailto:hello@chatilus.app">{footerContactLabel}</a>
+      <a href={CONTACT_EMAIL}>{isZh ? "联系" : "Contact"}</a>
     </nav>
     <p class="footer-copy">&copy; 2026 Manxisuo</p>
   </div>
@@ -30,8 +31,8 @@ const footerCopy = isZh
 
 <style>
   .footer {
-    border-top: 1px solid #e2e8f0;
-    background: #ffffff;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
     padding: 2.5rem 0;
   }
 
@@ -43,14 +44,15 @@ const footerCopy = isZh
 
   .footer-brand strong {
     display: block;
+    font-family: var(--font-display);
     font-size: 1rem;
     margin-bottom: 0.25rem;
-    color: #0f172a;
+    color: var(--color-ink);
   }
 
   .footer-brand p {
     font-size: 0.875rem;
-    color: #64748b;
+    color: var(--color-muted);
   }
 
   .footer-nav {
@@ -62,17 +64,17 @@ const footerCopy = isZh
   .footer-nav a {
     font-size: 0.875rem;
     font-weight: 500;
-    color: #475569;
+    color: var(--color-ink-soft);
     text-decoration: none;
   }
 
   .footer-nav a:hover {
-    color: #0f172a;
+    color: var(--color-ink);
     text-decoration: none;
   }
 
   .footer-copy {
     font-size: 0.8125rem;
-    color: #94a3b8;
+    color: var(--color-faint);
   }
 </style>

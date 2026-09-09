@@ -17,10 +17,15 @@ const {
   lang = "en",
 } = Astro.props;
 
+const isZh = lang.startsWith("zh");
 const fullTitle =
-  title === "Chatilus — Local-first AI conversation history browser"
+  title === "Chatilus — Local-first AI conversation history browser" ||
+  title === "Chatilus — 本地优先的 AI 对话历史浏览器"
     ? title
     : `${title} · Chatilus`;
+
+const enCanonical = canonical.replace("https://chatilus.app/zh", "https://chatilus.app").replace(/\/zh$/, "") || "https://chatilus.app";
+const zhCanonical = enCanonical === "https://chatilus.app" ? "https://chatilus.app/zh" : enCanonical.replace("https://chatilus.app", "https://chatilus.app/zh");
 ---
 
 <!doctype html>
@@ -29,16 +34,28 @@ const fullTitle =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enCanonical} />
+    <link rel="alternate" hreflang="zh-CN" href={zhCanonical} />
+    <link rel="alternate" hreflang="x-default" href={enCanonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Chatilus" />
+    <meta property="og:locale" content={isZh ? "zh_CN" : "en_US"} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#0f172a" />
   </head>
   <body>
     <slot />
@@ -74,7 +91,6 @@ const fullTitle =
             if (path === "/zh") {
               target = "/";
             } else if (path.startsWith("/zh/")) {
-              // "/zh/docs" -> "/docs"
               target = "/" + (path.slice(3) || "");
               if (target === "/") target = "/";
             } else {

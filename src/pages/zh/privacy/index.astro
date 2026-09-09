@@ -2,12 +2,13 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
+import { CONTACT_EMAIL, CONTACT_EMAIL_DISPLAY } from "../../../config";
 ---
 
 <BaseLayout
   lang="zh-CN"
   title="隐私"
-  description="Chatilus 如何对待你的数据 — 本地优先设计。"
+  description="Chatilus 如何对待你的数据 — 本地优先设计。无需账号，默认不上传。"
   canonical="https://chatilus.app/zh/privacy"
 >
   <Header />
@@ -17,20 +18,49 @@ import Footer from "../../../components/Footer.astro";
       <p class="page-lead">
         Chatilus 以本地导入、本地存储和本地搜索为核心。默认情况下，你的对话数据会留在你的设备上。
       </p>
+
       <div class="privacy-highlight">
+        <p class="privacy-emphasis">
+          无需账号。默认不进行云端上传。当前版本不收集 telemetry。
+        </p>
         <ul class="prose-list">
           <li>Chatilus 默认不上传你的对话内容。</li>
-          <li>导入后的对话会保存在你的设备上。</li>
-          <li>无需账号。</li>
-          <li>除非你明确启用，否则不会调用外部 AI 服务。</li>
-          <li>你始终掌握自己的 AI 历史。</li>
+          <li>导入后的对话保存在本机 SQLite 数据库中。</li>
+          <li>使用应用无需账号。</li>
+          <li>当前版本不调用外部 AI API。</li>
+          <li>当前版本不收集使用统计（telemetry）。</li>
         </ul>
       </div>
-      <p class="page-lead" style="margin-top: 1.5rem;">
-        桌面端与本网站的详细隐私说明将在公开发布前补充。
-      </p>
+
+      <div class="content-block" style="margin-top: 2.25rem;">
+        <h2>桌面端数据位置</h2>
+        <p>
+          在 Windows 上，对话库通常位于应用数据目录（早期包名与 ChatLens 相关）。
+          请在应用内打开<strong>⋯ → 隐私与数据</strong>查看本机实际数据库路径。
+        </p>
+        <p>
+          部分导入会在数据库同级的 <code>imports/</code> 目录缓存导出副本。
+          卸载应用不会自动删除这些文件；若需彻底清除，请自行删除数据库与
+          <code>imports/</code> 文件夹。
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>本网站</h2>
+        <p>
+          chatilus.app 为静态站点，不需要账号，也不收集对话内容。语言偏好可能保存在浏览器
+          localStorage 中，以便记住你的 EN / 中文选择。
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>联系</h2>
+        <p>
+          隐私相关问题请联系：
+          <a href={CONTACT_EMAIL}>{CONTACT_EMAIL_DISPLAY}</a>。
+        </p>
+      </div>
     </div>
   </main>
   <Footer />
 </BaseLayout>
-

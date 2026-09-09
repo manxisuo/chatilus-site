@@ -2,12 +2,13 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import Header from "../../../components/Header.astro";
 import Footer from "../../../components/Footer.astro";
+import { GITHUB_URL } from "../../../config";
 ---
 
 <BaseLayout
   lang="zh-CN"
   title="路线图"
-  description="Chatilus 路线图 — 敬请期待。"
+  description="Chatilus 接下来做什么 — 本地归档、检索、组织，以及可选的洞察能力。"
   canonical="https://chatilus.app/zh/roadmap"
 >
   <Header />
@@ -15,12 +16,63 @@ import Footer from "../../../components/Footer.astro";
     <div class="container">
       <h1 class="page-title">路线图</h1>
       <p class="page-lead">
-        未来计划的功能与平台支持会在这里总结。目前的重点是稳定的
-        Windows 内测：支持 ChatGPT 导入与本地搜索。
+        Chatilus 想成为你找回「曾经和 AI 一起做过什么」的默认入口 —— 不是笔记软件，
+        也不是云端 Memory 服务。
       </p>
-      <p class="placeholder-note">详细路线图将于公开后更新。</p>
+
+      <div class="content-block">
+        <h2>能力层次</h2>
+        <div class="roadmap-list">
+          <div class="roadmap-item">
+            <span class="roadmap-status">较强</span>
+            <div>
+              <h3>Archive 归档</h3>
+              <p>多源导入、浏览、全文搜索、图库、过滤与导出。</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-status">成长中</span>
+            <div>
+              <h3>Retrieve 检索</h3>
+              <p>跨来源、跨时间找到那条记忆，并带着足够上下文跳回原对话。</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-status">下一步</span>
+            <div>
+              <h3>Organize 组织</h3>
+              <p>先把 Timeline 做透，再推进 Workspace / Project 项目视图。</p>
+            </div>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-status">更远期</span>
+            <div>
+              <h3>Insight 洞察</h3>
+              <p>
+                可选的 AI 辅助总结：每条结论都必须能回到原始证据。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>近期重点</h2>
+        <ul class="prose-list">
+          <li>打磨 Timeline：更密的月度回顾、主题与来源钻取</li>
+          <li>Workspace / Project：跨来源归入同一工作项目</li>
+          <li>提升导入器可靠性；Claude 等在有导出样本后再做</li>
+          <li>Windows 内测稳定后，再考虑正式支持 macOS / Linux</li>
+        </ul>
+      </div>
+
+      <p class="page-note">
+        持续更新的技术路线：
+        <a href={`${GITHUB_URL}/blob/main/ROADMAP.md`} target="_blank" rel="noopener noreferrer"
+          >GitHub 上的 ROADMAP.md</a
+        >。
+      </p>
     </div>
   </main>
   <Footer />
 </BaseLayout>
-

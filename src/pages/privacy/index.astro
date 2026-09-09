@@ -2,11 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
+import { CONTACT_EMAIL, CONTACT_EMAIL_DISPLAY } from "../../config";
 ---
 
 <BaseLayout
   title="Privacy"
-  description="How Chatilus handles your data — local-first by design."
+  description="How Chatilus handles your data — local-first by design. No account, no cloud upload by default."
   canonical="https://chatilus.app/privacy"
 >
   <Header />
@@ -17,22 +18,53 @@ import Footer from "../../components/Footer.astro";
         Chatilus is built around local import, local storage and local search.
         Your conversation data stays on your device by default.
       </p>
+
       <div class="privacy-highlight">
+        <p class="privacy-emphasis">
+          No account. No cloud upload by default. No telemetry in the current
+          version.
+        </p>
         <ul class="prose-list">
           <li>Chatilus does not upload your conversation data by default.</li>
-          <li>Imported conversations are stored locally on your device.</li>
-          <li>No account is required.</li>
-          <li>
-            No external AI service is called unless you explicitly enable it in
-            the future.
-          </li>
-          <li>You remain in control of your AI history.</li>
+          <li>Imported conversations are stored in a local SQLite database.</li>
+          <li>No account is required to use the app.</li>
+          <li>The current version does not call external AI APIs.</li>
+          <li>The current version does not collect usage telemetry.</li>
         </ul>
       </div>
-      <p class="page-lead" style="margin-top: 1.5rem;">
-        A detailed privacy policy for the desktop app and this website will be
-        added before public release.
-      </p>
+
+      <div class="content-block" style="margin-top: 2.25rem;">
+        <h2>Where desktop data lives</h2>
+        <p>
+          On Windows, the library is typically stored under your application data
+          folder (historically related to the early ChatLens package id). Open
+          <strong>⋯ → Privacy &amp; Data</strong> in the app to see the exact
+          database path on your machine.
+        </p>
+        <p>
+          Some imports may cache export copies in an <code>imports/</code> folder
+          next to the database. Uninstalling the app does not automatically delete
+          these files — remove the database and <code>imports/</code> folder if you
+          want a full wipe.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>This website</h2>
+        <p>
+          chatilus.app is a static site. It does not require an account and does not
+          collect conversation content. Language preference may be stored in your
+          browser&apos;s localStorage so the EN / 中文 switch can remember your choice.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h2>Contact</h2>
+        <p>
+          Questions about privacy:
+          <a href={CONTACT_EMAIL}>{CONTACT_EMAIL_DISPLAY}</a>.
+        </p>
+      </div>
     </div>
   </main>
   <Footer />
