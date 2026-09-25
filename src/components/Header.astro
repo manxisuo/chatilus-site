@@ -22,7 +22,17 @@ const downloadHref = `${langPrefix}/download`;
 
 <header class="header">
   <div class="container header-inner">
-    <a href={isZh ? "/zh" : "/"} class="brand">Chatilus</a>
+    <a href={isZh ? "/zh" : "/"} class="brand">
+      <img
+        class="brand-mark"
+        src="/icon-64.png"
+        width="28"
+        height="28"
+        alt=""
+        decoding="async"
+      />
+      <span>Chatilus</span>
+    </a>
     <nav class="nav" aria-label="Main">
       <a href={featuresHref}>{isZh ? "功能" : "Features"}</a>
       <a href={sourcesHref}>{isZh ? "数据源" : "Sources"}</a>
@@ -73,12 +83,22 @@ const downloadHref = `${langPrefix}/download`;
   }
 
   .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 1.125rem;
     letter-spacing: -0.03em;
     color: var(--color-ink);
     text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    flex-shrink: 0;
   }
 
   .brand:hover {

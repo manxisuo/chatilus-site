@@ -107,7 +107,17 @@ const pageDescription =
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="hero-eyebrow">Early access · v0.2.x</p>
-        <h1 class="hero-title">Chatilus</h1>
+        <div class="hero-brand">
+          <img
+            class="hero-mark"
+            src="/icon-192.png"
+            width="56"
+            height="56"
+            alt=""
+            decoding="async"
+          />
+          <h1 class="hero-title">Chatilus</h1>
+        </div>
         <p class="hero-tagline">
           Browse your AI memory — locally.
         </p>
@@ -269,12 +279,27 @@ const pageDescription =
     margin-bottom: 0.85rem;
   }
 
+  .hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-mark {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    flex-shrink: 0;
+    box-shadow: 0 8px 24px -12px rgba(10, 14, 46, 0.55);
+  }
+
   .hero-title {
     font-size: clamp(2.5rem, 6vw, 3.5rem);
     font-weight: 700;
     letter-spacing: -0.045em;
     color: var(--color-ink);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0;
   }
 
   .hero-tagline {
